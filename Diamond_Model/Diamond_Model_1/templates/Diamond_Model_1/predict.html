@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Diamond Carat Predictor{% endblock %}
+
+{% block content %}
+<main class="layout">
+    <section class="intro">
+        <p class="eyebrow">Diamond Model</p>
+        <h1>Diamond carat prediction</h1>
+        <p class="intro-copy">
+            Enter the diamond attributes used by your trained polynomial regression model and submit the form to get the predicted carat value.
+        </p>
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-label">Model</span>
+                <strong>Polynomial Regression</strong>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Degree</span>
+                <strong>3</strong>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Features</span>
+                <strong>9 Inputs</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="surface surface-form">
+        <div class="surface-header">
+            <div>
+                <h2>Prediction form</h2>
+                <p>Use the same feature set that was used to train the saved model.</p>
+            </div>
+        </div>
+
+        {% if prediction_error %}
+            <div class="alert alert-error">{{ prediction_error }}</div>
+        {% endif %}
+
+        <form method="post" class="prediction-form">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="field">
+                    <label for="{{ form.cut.id_for_label }}">Cut</label>
+                    {{ form.cut }}
+                    {{ form.cut.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.color.id_for_label }}">Color</label>
+                    {{ form.color }}
+                    {{ form.color.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.clarity.id_for_label }}">Clarity</label>
+                    {{ form.clarity }}
+                    {{ form.clarity.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.depth.id_for_label }}">Depth</label>
+                    {{ form.depth }}
+                    {{ form.depth.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.table.id_for_label }}">Table</label>
+                    {{ form.table }}
+                    {{ form.table.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.price.id_for_label }}">Price</label>
+                    {{ form.price }}
+                    {{ form.price.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.x.id_for_label }}">X</label>
+                    {{ form.x }}
+                    {{ form.x.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.y.id_for_label }}">Y</label>
+                    {{ form.y }}
+                    {{ form.y.errors }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.z.id_for_label }}">Z</label>
+                    {{ form.z }}
+                    {{ form.z.errors }}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="button-primary">Predict Carat</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="surface surface-result">
+        <div class="surface-header">
+            <div>
+                <h2>Prediction result</h2>
+                <p>The predicted value is generated from the saved <code>Diamond_Model.pkl</code> file.</p>
+            </div>
+        </div>
+
+        {% if prediction is not None %}
+            <div class="result-block">
+                <span class="result-label">Predicted carat</span>
+                <strong class="result-value">{{ prediction }}</strong>
+            </div>
+
+            <div class="submitted-values">
+                <h3>Submitted values</h3>
+                <dl>
+                    <div><dt>Cut</dt><dd>{{ form.cleaned_data.cut }}</dd></div>
+                    <div><dt>Color</dt><dd>{{ form.cleaned_data.color }}</dd></div>
+                    <div><dt>Clarity</dt><dd>{{ form.cleaned_data.clarity }}</dd></div>
+                    <div><dt>Depth</dt><dd>{{ form.cleaned_data.depth }}</dd></div>
+                    <div><dt>Table</dt><dd>{{ form.cleaned_data.table }}</dd></div>
+                    <div><dt>Price</dt><dd>{{ form.cleaned_data.price }}</dd></div>
+                    <div><dt>X</dt><dd>{{ form.cleaned_data.x }}</dd></div>
+                    <div><dt>Y</dt><dd>{{ form.cleaned_data.y }}</dd></div>
+                    <div><dt>Z</dt><dd>{{ form.cleaned_data.z }}</dd></div>
+                </dl>
+            </div>
+        {% else %}
+            <div class="placeholder">
+                Submit the form to view the predicted carat output here.
+            </div>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
